@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars and fill in values before applying.
+# Never commit terraform.tfvars — add it to .gitignore.
+
+cluster_name    = "llm-platform-prod"
+aws_region      = "us-east-1"
+model_name      = "meta-llama/Meta-Llama-3-8B-Instruct"
+
+min_serving_replicas = 2
+max_serving_replicas = 16
+
+# Retrieve from AWS Secrets Manager:
+# aws secretsmanager get-secret-value --secret-id llm-platform/grafana-password
+grafana_admin_password = "REPLACE_ME"
